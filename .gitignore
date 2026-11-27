@@ -1,0 +1,15 @@
+# Release artifacts (source tree ships as a release asset)
+*.tar.gz
+*.tgz
+*.7z
+*.zip
+
+# Build output
+*.ko
+*.o
+*.mod
+*.mod.c
+*.symvers
+Module.symvers
+modules.order
+.tmp_versions/
