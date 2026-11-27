@@ -20,17 +20,29 @@ this repository holds the documentation: what was changed and why.
 | Driver version | `v5.6.4.2_35491.20191025` |
 | Result | module builds, `wlan1` appears, monitor mode compiled in |
 
-## Download
+## Repository layout
 
-Release asset: **[`rtl8812au-RedMagic9Pro-driver-source.tar.gz`](../../releases/latest)** — 91,607,861 bytes
+The **full driver source tree is in this repository** — browse it, clone it, or let GitHub pack it into the
+`Source code (zip)` / `Source code (tar.gz)` archives attached to the release.
+
+```
+rtl8812au/                    # 587 files, ~57.5 MB — the driver source itself
+  hal/ core/ os_dep/ include/ platform/  # driver code (C)
+  android/                    # Realtek Wi-Fi SDK reference packages, wpa_supplicant_hostapd sources (JB 4.2 … Android 11)
+  ReleaseNotes.pdf            # Realtek release notes
+BUILD.md                      # host prerequisites, KMI/Module.symvers notes, exact make invocation
+PATCH_NOTES.md                # every device-specific change, with offsets and type-ids
+SOURCE_README.md              # provenance of the tree
+```
+
+Release asset — **[`rtl8812au-RedMagic9Pro-driver-source.tar.gz`](../../releases/latest)**, 91,607,861 bytes:
 
 ```
 SHA-256: b8abe567f3a30b5a1f66ba51a0119e9f53905d1d8767f3299a8cddfcfdef65bd
 ```
 
-The archive contains the extracted driver source tree (`rtl8812au/`, 682 entries — Realtek SDK,
-`wpa_supplicant_hostapd` reference code, Android SDK packages, `ReleaseNotes.pdf`) plus the snapshot's
-`.git` directory, `SOURCE_README.md` and `PATCH_NOTES.md`.
+That archive is the untouched hand-off package: the same tree **plus the upstream snapshot's `.git`
+directory** (43.5 MB of history, which is not tracked inside this repository).
 
 ## What was actually changed
 
@@ -56,6 +68,9 @@ CONFIG_PLATFORM_I386_PC = n
 CONFIG_PLATFORM_ANDROID_ARM64 = y
 CONFIG_WIFI_MONITOR = y
 ```
+
+Full build procedure — host toolchain, KMI/`Module.symvers` handling, the exact `make ... LLVM=1` line and
+the checks to run on the resulting `8812au.ko` — is in **[BUILD.md](BUILD.md)**.
 
 ## Honest scope
 

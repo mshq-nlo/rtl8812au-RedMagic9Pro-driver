@@ -1,10 +1,11 @@
-# Release artifacts (source tree ships as a release asset)
-*.tar.gz
-*.tgz
-*.7z
-*.zip
+# Release artifacts at the repository root only
+# (the untouched hand-off package with the upstream snapshot's .git lives in the release asset)
+/*.tar.gz
+/*.tgz
+/*.7z
+/*.zip
 
-# Build output
+# Driver build output
 *.ko
 *.o
 *.mod
